@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background" id="dynamic-background"></div>
+
+    <main id="app">
+        <!-- Page 1: Love Question -->
+        <section class="page active" id="page-1">
+            <div class="content">
+                <img src="sticker_1.svg" alt="Cute Bear" class="sticker">
+                <h1>Do you love me? 🥺💖</h1>
+                <div class="choices" style="min-height: 100px;">
+                    <button class="btn-primary" onclick="nextPage()">Yes! Of course! 💖</button>
+                    <button class="btn-secondary" id="no-button" onmouseover="moveNoButton()"
+                        onclick="moveNoButton()">No 😌</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 2: Sweet Message (Read-Only) -->
+        <section class="page hidden" id="page-2">
+            <div class="content feelings-page">
+                <img src="sticker_2.svg" alt="Sweet Sticker" class="sticker">
+                <h1>Just so you know... 🥰</h1>
+                <p class="feelings-text">You are the most beautiful part of my life.<br>
+                    Every moment with you feels like magic ✨</p>
+                <button class="btn-primary" onclick="nextPage()">Continue 💖</button>
+            </div>
+        </section>
+
+        <!-- Page 3: Best Memory -->
+        <section class="page hidden" id="page-3">
+            <div class="content">
+                <img src="sticker_3.svg" alt="Memory Sticker" class="sticker">
+                <h1>Which moment with me did you love the most? 💖</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Our first meet 🥹</button>
+                    <button class="btn-secondary" onclick="nextPage()">That long walk 🌙</button>
+                    <button class="btn-secondary" onclick="nextPage()">Laughing together 😂</button>
+                    <button class="btn-secondary" onclick="nextPage()">Every moment 🫶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 4: Favorite Place -->
+        <section class="page hidden" id="page-4">
+            <div class="content">
+                <img src="sticker_4.svg" alt="Place Sticker" class="sticker">
+                <h1>Which place did you enjoy the most with me? 💕</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Café dates ☕</button>
+                    <button class="btn-secondary" onclick="nextPage()">Park walks 🌳</button>
+                    <button class="btn-secondary" onclick="nextPage()">Long drives 🚗</button>
+                    <button class="btn-secondary" onclick="nextPage()">Anywhere with you ❤️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 5: Next Place -->
+        <section class="page hidden" id="page-5">
+            <div class="content">
+                <img src="sticker_5.svg" alt="Travel Sticker" class="sticker">
+                <h1>Where should we go together next? 💫</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Beach 🌊</button>
+                    <button class="btn-secondary" onclick="nextPage()">Mountains 🏔️</button>
+                    <button class="btn-secondary" onclick="nextPage()">Movie night 🎬</button>
+                    <button class="btn-secondary" onclick="nextPage()">Stay in & cuddle 🛌</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 6: FEELINGS PAGE -->
+        <section class="page hidden" id="page-6">
+            <div class="content feelings-page">
+                <img src="sticker_6.svg" alt="Feelings Sticker" class="sticker">
+                <h1>A little confession... 🤍</h1>
+                <p class="feelings-text">Sometimes I just sit and smile thinking about you...<br>
+                    how easily you make everything feel lighter,<br>
+                    and how quietly you became my favorite part of every day 💕</p>
+                <button class="btn-primary" onclick="nextPage()">Continue 💖</button>
+            </div>
+        </section>
+
+        <!-- Page 7: Our Vibe -->
+        <section class="page hidden" id="page-7">
+            <div class="content">
+                <img src="sticker_7.svg" alt="Vibe Sticker" class="sticker">
+                <h1>What's our vibe together? 💖</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Cute & silly 😂</button>
+                    <button class="btn-secondary" onclick="nextPage()">Calm & cozy ☕</button>
+                    <button class="btn-secondary" onclick="nextPage()">Romantic & dreamy 🌸</button>
+                    <button class="btn-secondary" onclick="nextPage()">All of it 🥰</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 8: Little Things -->
+        <section class="page hidden" id="page-8">
+            <div class="content">
+                <img src="sticker_8.svg" alt="Little Things Sticker" class="sticker">
+                <h1>What little thing of ours do you love the most? 🤍</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">My smile 😊</button>
+                    <button class="btn-secondary" onclick="nextPage()">Our jokes 🤭</button>
+                    <button class="btn-secondary" onclick="nextPage()">Our talks 💬</button>
+                    <button class="btn-secondary" onclick="nextPage()">Everything 🫶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 9: Missing You -->
+        <section class="page hidden" id="page-9">
+            <div class="content">
+                <img src="sticker_9.svg" alt="Missing Sticker" class="sticker">
+                <h1>What do you miss the most about me? 💭</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">My hugs 🤗</button>
+                    <button class="btn-secondary" onclick="nextPage()">My voice 🎶</button>
+                    <button class="btn-secondary" onclick="nextPage()">My presence �</button>
+                    <button class="btn-secondary" onclick="nextPage()">Everything 😭❤️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 10: FEELINGS PAGE -->
+        <section class="page hidden" id="page-10">
+            <div class="content feelings-page">
+                <img src="sticker_10.svg" alt="Feelings Sticker" class="sticker">
+                <h1>You make me feel... 🤍</h1>
+                <p class="feelings-text">With you, I've learned what it means to be truly happy.<br>
+                    You don't just make me smile — you make me feel safe,<br>
+                    understood, and completely at peace �💖</p>
+                <button class="btn-primary" onclick="nextPage()">Continue 🫶</button>
+            </div>
+        </section>
+
+        <!-- Page 11: Future Feelings -->
+        <section class="page hidden" id="page-11">
+            <div class="content">
+                <img src="sticker_11.svg" alt="Future Sticker" class="sticker">
+                <h1>How do you feel about our future? 💖</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Excited ✨</button>
+                    <button class="btn-secondary" onclick="nextPage()">Safe 🤍</button>
+                    <button class="btn-secondary" onclick="nextPage()">Loved 🫶</button>
+                    <button class="btn-secondary" onclick="nextPage()">All of the above 💍</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 12: Gratitude -->
+        <section class="page hidden" id="page-12">
+            <div class="content">
+                <img src="sticker_12.svg" alt="Gratitude Sticker" class="sticker">
+                <h1>What do you appreciate the most about us? 💕</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Our understanding 🤍</button>
+                    <button class="btn-secondary" onclick="nextPage()">Our laughter 😂</button>
+                    <button class="btn-secondary" onclick="nextPage()">Our bond 🫶</button>
+                    <button class="btn-secondary" onclick="nextPage()">Everything 💖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 13: Promise -->
+        <section class="page hidden" id="page-13">
+            <div class="content">
+                <img src="sticker_13.svg" alt="Promise Sticker" class="sticker">
+                <h1>Will you stay with me through everything? 🤞💖</h1>
+                <div class="choices">
+                    <button class="btn-secondary" onclick="nextPage()">Always ❤️</button>
+                    <button class="btn-secondary" onclick="nextPage()">Forever 💍</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 14: FEELINGS PAGE -->
+        <section class="page hidden" id="page-14">
+            <div class="content feelings-page">
+                <img src="sticker_1.svg" alt="Heart Sticker" class="sticker">
+                <h1>Before we end... 💗</h1>
+                <p class="feelings-text">I want you to know something important...<br>
+                    In a world full of chaos, you are my calm.<br>
+                    In a life full of noise, you are my peace 🌸</p>
+                <button class="btn-primary" onclick="nextPage()">Continue 💖</button>
+            </div>
+        </section>
+
+        <!-- Page 15: FINAL DEDICATION -->
+        <section class="page hidden" id="page-15">
+            <div class="content feelings-page">
+                <img src="sticker_2.svg" alt="Final Sticker" class="sticker" style="width: 100px; height: 100px;">
+                <h1>My Valentine 💘</h1>
+                <p class="feelings-text dedication-text">
+                    This website is about how you became my comfort,<br>
+                    my happiness, and my safest place.<br><br>
+                    Every smile, every laugh, every quiet moment —<br>
+                    they all mean the world to me.<br><br>
+                    Choosing you is the easiest and most<br>
+                    beautiful decision I've ever made ❤️
+                </p>
+                <div style="font-size: 1.3em; color: #ffd700; text-shadow: 0 0 10px #ffd700;">
+                    Happy Valentine's Day, my love 💖
+                </div>
+                <button class="btn-primary" onclick="location.reload()">Love You! Replay 🔄</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
